@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея артефактов — цифровая коллекция</title>
+    <meta name="description" content="Интерактивная галерея артефактов: добавление, категории, поиск и избранное.">
+    <meta name="keywords" content="галерея, артефакты, коллекция, категории, интерактивный сайт">
+    <meta name="theme-color" content="#f3f5f7">
+    <meta property="og:title" content="Галерея артефактов">
+    <meta property="og:description" content="Соберите собственную цифровую коллекцию артефактов.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.min.css">
+    <script defer src="script.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div>
+                <p class="eyebrow">ЦИФРОВАЯ КОЛЛЕКЦИЯ</p>
+                <h1>Галерея артефактов</h1>
+            </div>
+            <button id="theme-btn" class="button button-secondary" type="button" aria-pressed="false">
+                Тёмная тема
+            </button>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="intro">
+            <h2>Соберите собственную коллекцию</h2>
+            <p>Добавляйте изображения артефактов, распределяйте их по категориям и отмечайте избранное.</p>
+        </section>
+
+        <section class="panel add-panel" aria-labelledby="form-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">НОВАЯ ЗАПИСЬ</p>
+                    <h2 id="form-title">Добавить артефакт</h2>
+                </div>
+                <span class="step-label">Добавление в галерею</span>
+            </div>
+
+            <div class="add-form">
+                <label>
+                    <span>Название</span>
+                    <input id="artifact-title" type="text" placeholder="Например, Античная ваза">
+                </label>
+                <label>
+                    <span>Категория</span>
+                    <input id="artifact-category" type="text" placeholder="Например, Керамика">
+                </label>
+                <label class="image-field">
+                    <span>URL изображения</span>
+                    <input id="artifact-image" type="text" placeholder="images/vase.svg">
+                </label>
+                <button id="add-btn" class="button button-primary" type="button">Добавить артефакт</button>
+            </div>
+            <div id="message-banner" class="message-banner" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="gallery-section" aria-labelledby="gallery-title">
+            <div class="section-heading gallery-heading">
+                <div>
+                    <p class="eyebrow">КОЛЛЕКЦИЯ</p>
+                    <h2 id="gallery-title">Все артефакты <span class="counter">(<span id="artifact-count">0</span>)</span></h2>
+                </div>
+                <label class="search-field">
+                    <span class="visually-hidden">Поиск по названию или категории</span>
+                    <input id="search-input" type="search" placeholder="Поиск по названию или категории">
+                </label>
+            </div>
+
+            <div id="category-tabs" class="category-tabs" role="group" aria-label="Фильтр по категориям">
+                <button class="category-tab active" type="button" data-category="all" aria-pressed="true">Все</button>
+            </div>
+
+            <div id="gallery" class="gallery" aria-live="polite"></div>
+            <p id="empty-state" class="empty-state">Пока галерея пуста. Добавьте первый артефакт с помощью формы выше.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">Практическая работа №11 · Подготовка и оптимизация веб-сайта</div>
+    </footer>
+
+    <div id="detail-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть окно">×</button>
+            <div class="modal-image-wrap">
+                <img id="modal-image" src="images/vase.svg" alt="Изображение артефакта">
+            </div>
+            <p id="modal-category" class="modal-category"></p>
+            <h2 id="modal-title">Подробности артефакта</h2>
+            <p class="modal-description">Подробная информация об артефакте из коллекции.</p>
+            <button id="modal-done" class="button button-primary" type="button">Закрыть</button>
+        </section>
+    </div>
+</body>
+</html>
